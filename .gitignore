@@ -39,3 +39,8 @@ target/*
 .settings/*
 /target
 java.hprof*.txt
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

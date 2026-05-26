@@ -1,5 +1,4 @@
 /**
- *
  * gather: SQL queries for Java collections
  * Copyright (c) 2017, Sandeep Gupta
  *
@@ -16,70 +15,47 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package com.sangupta.gather;
 
 /**
- *
  * @author sangupta
  *
  * @since 1.0.0
  */
 interface GatherNumericComparison {
 
-	static final GatherNumericComparison LESS_THAN = new GatherNumericComparison() {
+    static final GatherNumericComparison LESS_THAN = new GatherNumericComparison() {
 
-		@Override
-		public boolean test(int value) {
-			if(value < 0) {
-				return true;
-			}
+        @Override
+        public boolean test(int value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    };
 
-			return false;
-		}
+    static final GatherNumericComparison LESS_THAN_OR_EQUALS = new GatherNumericComparison() {
 
-	};
+        @Override
+        public boolean test(int value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    };
 
-	static final GatherNumericComparison LESS_THAN_OR_EQUALS = new GatherNumericComparison() {
+    static final GatherNumericComparison GREATER_THAN = new GatherNumericComparison() {
 
-		@Override
-		public boolean test(int value) {
-			if(value <= 0) {
-				return true;
-			}
+        @Override
+        public boolean test(int value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    };
 
-			return false;
-		}
+    static final GatherNumericComparison GREATER_THAN_OR_EQUALS = new GatherNumericComparison() {
 
-	};
+        @Override
+        public boolean test(int value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    };
 
-	static final GatherNumericComparison GREATER_THAN = new GatherNumericComparison() {
-
-		@Override
-		public boolean test(int value) {
-			if(value > 0) {
-				return true;
-			}
-
-			return false;
-		}
-
-	};
-
-	static final GatherNumericComparison GREATER_THAN_OR_EQUALS = new GatherNumericComparison() {
-
-		@Override
-		public boolean test(int value) {
-			if(value >= 0) {
-				return true;
-			}
-
-			return false;
-		}
-	};
-
-	public boolean test(int value);
-
+    public boolean test(int value);
 }

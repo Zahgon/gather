@@ -1,5 +1,4 @@
 /**
- *
  * gather: SQL queries for Java collections
  * Copyright (c) 2017, Sandeep Gupta
  *
@@ -16,275 +15,184 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package com.sangupta.gather;
 
 import java.util.HashSet;
 import java.util.Set;
 
 /**
- *
  * @author sangupta
  *
  * @since 1.0.0
  */
 public interface GatherAggregator {
 
-	public void aggregate(int index, Object value);
+    public void aggregate(int index, Object value);
 
-	public Number getResult(int counted);
+    public Number getResult(int counted);
 
-	// ***************************************
-	// DEFAULT IMPLEMENTATIONS FOLLOW
-	// ***************************************
+    // ***************************************
+    // DEFAULT IMPLEMENTATIONS FOLLOW
+    // ***************************************
+    static class UniqueAggregator implements GatherAggregator {
 
-	static class UniqueAggregator implements GatherAggregator {
+        final Set<Object> set = new HashSet<>();
 
-		final Set<Object> set = new HashSet<>();
+        @Override
+        public void aggregate(int index, Object value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public void aggregate(int index, Object value) {
-			if(value == null) {
-				return;
-			}
+        @Override
+        public Number getResult(int counted) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-			this.set.add(value);
-		}
+        public Set<Object> getUniqueSet() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-		@Override
-		public Number getResult(int counted) {
-			return this.set.size();
-		}
+    static class CountingAggregator implements GatherAggregator {
 
-		public Set<Object> getUniqueSet() {
-			return this.set;
-		}
+        int count = 0;
 
-	}
+        @Override
+        public void aggregate(int index, Object value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	static class CountingAggregator implements GatherAggregator {
+        @Override
+        public Number getResult(int counted) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-		int count = 0;
+    static class DoubleMinAggregator implements GatherAggregator {
 
-		@Override
-		public void aggregate(int index, Object value) {
-			count++;
-		}
+        double result = Double.MAX_VALUE;
 
-		@Override
-		public Number getResult(int counted) {
-			return this.count;
-		}
-	}
+        @Override
+        public void aggregate(int index, Object value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	static class DoubleMinAggregator implements GatherAggregator {
+        @Override
+        public Number getResult(int counted) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-		double result = Double.MAX_VALUE;
+    static class DoubleSumAggregator implements GatherAggregator {
 
-		@Override
-		public void aggregate(int index, Object value) {
-			double fieldValue;
+        double result = 0;
 
-			if(value instanceof Number) {
-				fieldValue = ((Number) value).doubleValue();
-			} else {
-				throw new IllegalArgumentException("Field type is not numeric");
-			}
+        @Override
+        public void aggregate(int index, Object value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-			if(result > fieldValue) {
-				result = fieldValue;
-			}
-		}
+        @Override
+        public Number getResult(int counted) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-		@Override
-		public Number getResult(int counted) {
-			return this.result;
-		}
-	}
+    static class DoubleAverageAggregator implements GatherAggregator {
 
-	static class DoubleSumAggregator implements GatherAggregator {
+        double result = 0;
 
-		double result = 0;
+        int count = 0;
 
-		@Override
-		public void aggregate(int index, Object value) {
-			double fieldValue;
+        @Override
+        public void aggregate(int index, Object value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-			if(value instanceof Number) {
-				fieldValue = ((Number) value).doubleValue();
-			} else {
-				throw new IllegalArgumentException("Field type is not numeric");
-			}
+        @Override
+        public Number getResult(int counted) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-			result += fieldValue;
-		}
+    static class DoubleMaxAggregator implements GatherAggregator {
 
-		@Override
-		public Number getResult(int counted) {
-			return this.result;
-		}
-	}
+        double result = Double.MIN_VALUE;
 
-	static class DoubleAverageAggregator implements GatherAggregator {
+        @Override
+        public void aggregate(int index, Object value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		double result = 0;
+        @Override
+        public Number getResult(int counted) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-		int count = 0;
+    static class LongMinAggregator implements GatherAggregator {
 
-		@Override
-		public void aggregate(int index, Object value) {
-			double fieldValue;
+        long result = Long.MAX_VALUE;
 
-			if(value instanceof Number) {
-				fieldValue = ((Number) value).doubleValue();
-			} else {
-				throw new IllegalArgumentException("Field type is not numeric");
-			}
-
-			result += fieldValue;
-			count++;
-		}
-
-		@Override
-		public Number getResult(int counted) {
-			if(this.count == 0) {
-				return 0d;
-			}
-
-			return (double) this.result / (double) this.count;
-		}
-	}
-
-	static class DoubleMaxAggregator implements GatherAggregator {
-
-		double result = Double.MIN_VALUE;
+        @Override
+        public void aggregate(int index, Object value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public void aggregate(int index, Object value) {
-			double fieldValue;
+        @Override
+        public Number getResult(int counted) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-			if(value instanceof Number) {
-				fieldValue = ((Number) value).doubleValue();
-			} else {
-				throw new IllegalArgumentException("Field type is not numeric");
-			}
-
-			if(result < fieldValue) {
-				result = fieldValue;
-			}
-		}
+    static class LongMaxAggregator implements GatherAggregator {
 
-		@Override
-		public Number getResult(int counted) {
-			return this.result;
-		}
-	}
-
-	static class LongMinAggregator implements GatherAggregator {
-
-		long result = Long.MAX_VALUE;
-
-		@Override
-		public void aggregate(int index, Object value) {
-			long fieldValue;
-
-			if(value instanceof Number) {
-				fieldValue = ((Number) value).longValue();
-			} else {
-				throw new IllegalArgumentException("Field type is not numeric");
-			}
-
-			if(result > fieldValue) {
-				result = fieldValue;
-			}
-		}
-
-		@Override
-		public Number getResult(int counted) {
-			return this.result;
-		}
-	}
-
-	static class LongMaxAggregator implements GatherAggregator {
-
-		long result = Long.MIN_VALUE;
-
-		@Override
-		public void aggregate(int index, Object value) {
-			long fieldValue;
-
-			if(value instanceof Number) {
-				fieldValue = ((Number) value).longValue();
-			} else {
-				throw new IllegalArgumentException("Field type is not numeric");
-			}
-
-			if(result < fieldValue) {
-				result = fieldValue;
-			}
-		}
-
-		@Override
-		public Number getResult(int counted) {
-			return this.result;
-		}
-	}
-
-	static class LongSumAggregator implements GatherAggregator {
-
-		long result = 0;
-
-		@Override
-		public void aggregate(int index, Object value) {
-			long fieldValue;
-
-			if(value instanceof Number) {
-				fieldValue = ((Number) value).longValue();
-			} else {
-				throw new IllegalArgumentException("Field type is not numeric");
-			}
-
-			result += fieldValue;
-		}
-
-		@Override
-		public Number getResult(int counted) {
-			return this.result;
-		}
-	}
-
-	static class LongAverageAggregator implements GatherAggregator {
-
-		long result = 0;
-
-		int count = 0;
-
-		@Override
-		public void aggregate(int index, Object value) {
-			long fieldValue;
-
-			if(value instanceof Number) {
-				fieldValue = ((Number) value).longValue();
-			} else {
-				throw new IllegalArgumentException("Field type is not numeric");
-			}
-
-			result += fieldValue;
-			count++;
-		}
-
-		/**
-		 * @param counted the parameter value is not used and ignored
-		 */
-		@Override
-		public Number getResult(int counted) {
-			if(this.count == 0) {
-				return 0d;
-			}
-
-			return this.result / this.count;
-		}
-	}
+        long result = Long.MIN_VALUE;
+
+        @Override
+        public void aggregate(int index, Object value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public Number getResult(int counted) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    static class LongSumAggregator implements GatherAggregator {
+
+        long result = 0;
+
+        @Override
+        public void aggregate(int index, Object value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public Number getResult(int counted) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    static class LongAverageAggregator implements GatherAggregator {
+
+        long result = 0;
+
+        int count = 0;
+
+        @Override
+        public void aggregate(int index, Object value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * @param counted the parameter value is not used and ignored
+         */
+        @Override
+        public Number getResult(int counted) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }
